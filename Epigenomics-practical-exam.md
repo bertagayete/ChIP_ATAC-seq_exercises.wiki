@@ -8,7 +8,7 @@ We will start by running the following docker container:
 sudo docker run -v $PWD:$PWD -w $PWD --rm -it dgarrimar/epigenomics_course
 ```
 
-And moving to the ATAC-seq folder. There we will create folders to store bigBed data files:
+And moving to the ATAC-seq folder. There, we will create the folders to store the bigBed data files:
 
 ```Bash
 cd ATAC-seq
@@ -17,7 +17,7 @@ mkdir data/bigBed.files
 ```
 ### 1. Retrieve from a newly generated metadata file ATAC-seq peaks (bigBed narrow, pseudoreplicated peaks, assembly GRCh38) for stomach and sigmoid_colon for the same donor used in the previous sections. 
 
-We will visit the ENCODE portal and select the data collection from the EN-TEx experiments. We will navigate to the selected donor (ENCDO451RUA) and select all experiments derived from this donor (pressing to view all). 
+We will visit the [ENCODE](https://www.encodeproject.org/search/?type=Experiment&replicates.library.biosample.donor.uuid=d370683e-81e7-473f-8475-7716d027849b&status=released&status=submitted&status=in+progress&limit=all) portal and select the data collection from the EN-TEx experiments. We will navigate to the selected donor (ENCDO451RUA) and select all experiments derived from this donor (pressing to view all). 
 
 Then, we will narrow down our search to the desired experiments by using the Experiment Search toolbar on the left: `Assay title: ATAC-Seq & Biosample: stomach and sigmoid colon`. Two results are otained.
 
@@ -28,7 +28,7 @@ We will only download the metadata file provided by ENCODE. The URL of the metad
 ../bin/download.metadata.sh "https://www.encodeproject.org/metadata/?replicates.library.biosample.donor.uuid=d370683e-81e7-473f-8475-7716d027849b&status=released&status=submitted&status=in+progress&biosample_ontology.term_name=sigmoid+colon&biosample_ontology.term_name=stomach&assay_title=ATAC-seq&type=Experiment"
 head metadata.tsv  # Exploration of the file
 ```
-We will download bigBed peak files. First, we will obtain the name of the experiments by selecting the ATAC-seq peaks, bigBed narrow, pseudoreplicated peaks and GRCh38 assembly rows from the metadata.
+We will download the bigBed peak files. First, we will obtain the name of the experiments by selecting the ATAC-seq peaks, bigBed narrow, pseudoreplicated peaks, and GRCh38 assembly rows from the `metadata.tsv`.
 ```Bash
 grep -F ATAC-seq metadata.tsv |\
 grep -F "bigBed_narrowPeak" |\
@@ -42,7 +42,7 @@ If we want to see the experiments names:
 ```Bash
 less analyses/bigBed.peaks.ids.txt  
 ```
-Using these experiments names, we will download the bigBed peak files from ENCODE
+Using these experiments names, we will download the bigBed peak files from ENCODE:
 ```Bash
 cut -f1 analyses/bigBed.peaks.ids.txt |\
 while read filename; do   
@@ -71,9 +71,9 @@ done
 ```
 ### 2. For each tissue, run an intersection analysis using BEDTools: report 1) the number of peaks that intersect promoter regions, 2) the number of peaks that fall outside gene coordinates (whole gene body, not just the promoter regions). 
 
-First, we will obtain a Gencode annotation file with gene body coordinates of protein-coding genes and another with the promoters coordinates(the genomic coordinates will be over where we will compute the intersection analysis to obtain the peaks). We will use files generated using assembly GRCh38 and Gencode annotation v24.
+First, we will obtain a Gencode annotation file with the gene body coordinates of protein-coding genes and another one with the promoters coordinates *(the genomic coordinates will be over where we will compute the intersection analysis to obtain the peaks)*. We will use files generated using assembly GRCh38 and Gencode annotation v24.
 
-Downloading the Genvode v24 annotation file from ENCODE:
+Downloading the Gencode v24 annotation file from ENCODE:
 ```Bash
 mkdir annotation
 wget -P annotation "https://www.encodeproject.org/files/gencode.v24.primary_assembly.annotation/@@download/gencode.v24.primary_assembly.annotation.gtf.gz"
@@ -115,7 +115,8 @@ done
 ```Bash
 # Create a folder to save the results
 mkdir analyses/peaks.analysis
-bedtools intersect -h 
+
+bedtools intersect -h  
 ```
 **Number of peaks that intersect promoter regions:**
 ```Bash
@@ -166,12 +167,12 @@ mkdir analyses/peaks.analysis
 mkdir data
 mkdir data/bigBed.files
 ```
-We will use the metadata file already downloaded in class to obtain the experiments names.
+We will use the [metadata file](https://github.com/bborsari/epigenomics_uvic/wiki/3.1.-EN%E2%80%90TEx-ChIP%E2%80%90seq-data:-how-to-navigate-the-portal-and-run-the-chipnf-pipeline) already downloaded in class to obtain the experiments names.
 ```Bash
 cp /home/me/epigenomics_uvic/ChIP-seq/metadata.tsv /home/me/epigenomics_uvic/regulatory_elements`
 ```
 
-BigBed files for H3K27ac:
+Experiment names of the bigBed files for H3K27ac:
 ```Bash
 grep -F H3K27ac metadata.tsv |\
 grep -F "bigBed_narrowPeak" |\
@@ -182,7 +183,7 @@ sort -k2,2 -k1,1r |\
 sort -k2,2 -u > analyses/bigBed.peaks.ids.txt
 ```
 
-BigBed files for H3K4me1:
+Experiment names of the bigBed files for H3K4me1:
 ```Bash
 grep -F H3K4me1 metadata.tsv |\
 grep -F "bigBed_narrowPeak" |\
@@ -232,40 +233,40 @@ while read filename; do
    bigBedToBed data/bigBed.files/"$filename".bigBed data/bed.files/"$filename".bed; 
 done
 ```
-We will use the obtained set of ATAC-seq peaks in stomach and sigmoid_colon that lie outside gene coordinatesas as starting point to build a catalogue of distal regulatory regions.
+We will use the obtained set of ATAC-seq peaks (in section 4) that lie outside gene coordinates in stomach and sigmoid_colon as starting point to build a catalogue of distal regulatory regions.
 
 ```Bash
-# Copy the bed file with the peaks from ATAC-seq folder.
+# Copy the bed files with the peaks of each from ATAC-seq folder.
 cp /home/me/epigenomics_uvic/ATAC-seq/analyses/peaks.analysis/peaks.outside.gene.sigmoid_colon.ATAC.txt /home/me/epigenomics_uvic/regulatory_elements/analyses/peaks.analysis/
 cp /home/me/epigenomics_uvic/ATAC-seq/analyses/peaks.analysis/peaks.outside.gene.stomach.ATAC.txt /home/me/epigenomics_uvic/regulatory_elements/analyses/peaks.analysis/
 ```
 **From the starting catalogue of open regions in each tissue, select those that overlap peaks of H3K27ac AND H3K4me1 in the corresponding tissue.**
 
-Intersection of H3K27ac AND H3K4me1 for sigmoid_colon:
+Intersection of H3K27ac AND H3K4me1 in sigmoid_colon:
 ```Bash
 bedtools intersect -a data/bed.files/ENCFF872UHN.bed -b data/bed.files/ENCFF724ZOF.bed -u > analyses/peaks.analysis/sigmoid_colon.H3K27ac.H3K4me1.txt
 ```
-Intersection of H3K27ac AND H3K4me1 AND ATAC-seq peaks that lie outside gene coordinates for sigmoid_colon:
+Intersection of H3K27ac AND H3K4me1 AND ATAC-seq peaks that lie outside gene coordinates in sigmoid_colon:
 ```Bash
 bedtools intersect -a analyses/peaks.analysis/sigmoid_colon.H3K27ac.H3K4me1.txt -b analyses/peaks.analysis/peaks.outside.gene.sigmoid_colon.ATAC.txt -u > analyses/peaks.analysis/sigmoid_colon.distal.regulatory.txt
 ```
 
-Intersection of H3K27ac AND H3K4me1 for stomach:
+Intersection of H3K27ac AND H3K4me1 in stomach:
 ```Bash
 bedtools intersect -a data/bed.files/ENCFF977LBD.bed -b data/bed.files/ENCFF844XRN.bed -u > analyses/peaks.analysis/stomach.H3K27ac.H3K4me1.txt
 ```
 
-Intersection of H3K27ac AND H3K4me1 AND ATAC-seq peaks that lie outside gene coordinates for stomach:
+Intersection of H3K27ac AND H3K4me1 AND ATAC-seq peaks that lie outside gene coordinates in stomach:
 ```Bash
 bedtools intersect -a analyses/peaks.analysis/stomach.H3K27ac.H3K4me1.txt -b analyses/peaks.analysis/peaks.outside.gene.stomach.ATAC.txt -u > analyses/peaks.analysis/stomach.distal.regulatory.txt
 ```
 
-Explore the files:
+Explore the obtained bed files:
 ```Bash
 head analyses/peaks.analysis/stomach.distal.regulatory.txt
 head analyses/peaks.analysis/sigmoid_colon.distal.regulatory.txt
 ```
-How many distal regulatory elements candidates have we obtained?
+How many distal regulatory elements candidates have been obtained?
 ```Bash
 wc -l analyses/peaks.analysis/s*
 ```
@@ -281,13 +282,15 @@ wc -l analyses/peaks.analysis/s*
 # Create a new folder
 mkdir analyses/start.position
 
-# Retrieve columns 2, 4
+# Retrieve columns 2 and 4, corresponding to the 5' coordinate and the name of the original ATAC-seq peak
 # Sigmoid colon
 awk 'BEGIN{FS=OFS="\t"}$1=="chr1"{print $4,$2}' analyses/peaks.analysis/sigmoid_colon.distal.regulatory.txt > analyses/start.position/sigmoid_colon.regulatory.elements.starts.tsv
+
 head analyses/start.position/sigmoid_colon.regulatory.elements.starts.tsv
 
 # Stomach
 awk 'BEGIN{FS=OFS="\t"}$1=="chr1"{print $4,$2}' analyses/peaks.analysis/stomach.distal.regulatory.txt > analyses/start.position/stomach.regulatory.elements.starts.tsv
+
 head analyses/start.position/stomach.regulatory.elements.starts.tsv 
 ```
 
@@ -299,9 +302,9 @@ cp /home/me/epigenomics_uvic/ATAC-seq/annotation/gencode.v24.protein.coding.gene
 ```
 
 And retrieve the wanted columns:
-
 ```Bash
 awk 'BEGIN{FS=OFS="\t"}{if ($6=="+"){start=$2} else {start=$3}; print $4, start}' annotation/gencode.v24.protein.coding.gene.body.bed > analyses/start.position/gene.starts.tsv
+
 head analyses/start.position/analyses/start.position/gene.starts.tsv
 ```
 
@@ -321,7 +324,6 @@ nano ../bin/get.distance.py
 ```
 
 Check that the script works fine:
-
 ```Bash
 python ../bin/get.distance.py --input analyses/start.position/gene.starts.tsv --start 980000
 ```

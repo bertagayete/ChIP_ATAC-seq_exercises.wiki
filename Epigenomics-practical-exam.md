@@ -1,4 +1,3 @@
-# Epigenomics practical exam
 Welcome to the ChIP-seq and ATAC-seq exercises - wiki!
 
 ##  4. EN‐TEx ATAC‐seq data: downstream analyses

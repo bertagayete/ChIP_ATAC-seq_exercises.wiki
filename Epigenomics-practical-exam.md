@@ -17,14 +17,14 @@ mkdir data/bigBed.files
 
 We will visit the ENCODE portal and select the data collection from the EN-TEx experiments. We will navigate to the selected donor (ENCDO451RUA) and select all experiments derived from this donor (pressing to view all). 
 
-Then, we will narrow down our search to the desired experiments by using the Experiment Search toolbar on the left: Assay title: ATAC-Seq & Biosample: stomach and sigmoid colon. Two results are otained.
+Then, we will narrow down our search to the desired experiments by using the Experiment Search toolbar on the left: `Assay title: ATAC-Seq & Biosample: stomach and sigmoid colon`. Two results are otained.
 
 After it, we will navigate to the Download toggle button at the top. Instead of Download default files, choose the option Selected files. A file called `"files.txt"` will be downloaded. 
 
 We will only download the metadata file provided by ENCODE. The URL of the metadata file is provided on the first line of the `"files.txt"`.
 ```Bash
 ../bin/download.metadata.sh "https://www.encodeproject.org/metadata/?replicates.library.biosample.donor.uuid=d370683e-81e7-473f-8475-7716d027849b&status=released&status=submitted&status=in+progress&biosample_ontology.term_name=sigmoid+colon&biosample_ontology.term_name=stomach&assay_title=ATAC-seq&type=Experiment"
-head metadata.tsv  #Exploration of the file
+head metadata.tsv  # Exploration of the file
 ```
 We will download bigBed peak files. First, we will obtain the name of the experiments by selecting the ATAC-seq peaks, bigBed narrow, pseudoreplicated peaks and GRCh38 assembly rows from the metadata.
 ```Bash
@@ -89,8 +89,9 @@ awk 'BEGIN{OFS="\t"}{print $1, $4, $5, $10, 0, $7, $10}' |sed 's/\"//g' |\
 awk 'BEGIN{FS=OFS="\t"}$1!="chrM"{$2=($2-1); print $0}' > annotation/gencode.v24.protein.coding.gene.body.bed
 ```
 Obtain a list of promoters ([-2 kb, +2 Kb] from TSS) of protein coding genes and store this file inside the annotation folder:
-
-`wget -P annotation https://public-docs.crg.es/rguigo/Data/bborsari/UVIC/epigenomics_course/gencode.v24.protein.coding.non.redundant.TSS.bed`
+```Bash
+wget -P annotation https://public-docs.crg.es/rguigo/Data/bborsari/UVIC/epigenomics_course/gencode.v24.protein.coding.non.redundant.TSS.bed
+```
 
 The two files have been correctly downloaded/generated?
 ```Bash
@@ -163,8 +164,9 @@ mkdir data
 mkdir data/bigBed.files
 ```
 We will use the metadata file already downloaded in class to obtain the experiments names.
-
-`cp /home/me/epigenomics_uvic/ChIP-seq/metadata.tsv /home/me/epigenomics_uvic/regulatory_elements`
+```Bash
+cp /home/me/epigenomics_uvic/ChIP-seq/metadata.tsv /home/me/epigenomics_uvic/regulatory_elements`
+```
 
 BigBed files for H3K27ac:
 ```Bash
@@ -188,8 +190,9 @@ sort -k2,2 -k1,1r |\
 sort -k2,2 -u >> analyses/bigBed.peaks.ids.txt
 ```
 Which are the experiments names?
-
-`cat analyses/bigBed.peaks.ids.txt`
+```Bash
+cat analyses/bigBed.peaks.ids.txt`
+```
 
 | Experiment names  | Tissue | Histone modification |
 | :---:  | :---:  | :---:  |
@@ -240,16 +243,19 @@ Intersection of H3K27ac AND H3K4me1 for sigmoid_colon:
 bedtools intersect -a data/bed.files/ENCFF872UHN.bed -b data/bed.files/ENCFF724ZOF.bed -u > analyses/peaks.analysis/sigmoid_colon.H3K27ac.H3K4me1.txt
 ```
 Intersection of H3K27ac AND H3K4me1 AND ATAC-seq peaks that lie outside gene coordinates for sigmoid_colon:
-
-`bedtools intersect -a analyses/peaks.analysis/sigmoid_colon.H3K27ac.H3K4me1.txt -b analyses/peaks.analysis/peaks.outside.gene.sigmoid_colon.ATAC.txt -u > analyses/peaks.analysis/sigmoid_colon.distal.regulatory.txt`
+```Bash
+bedtools intersect -a analyses/peaks.analysis/sigmoid_colon.H3K27ac.H3K4me1.txt -b analyses/peaks.analysis/peaks.outside.gene.sigmoid_colon.ATAC.txt -u > analyses/peaks.analysis/sigmoid_colon.distal.regulatory.txt
+```
 
 Intersection of H3K27ac AND H3K4me1 for stomach:
-
-`bedtools intersect -a data/bed.files/ENCFF977LBD.bed -b data/bed.files/ENCFF844XRN.bed -u > analyses/peaks.analysis/stomach.H3K27ac.H3K4me1.txt`
+```Bash
+bedtools intersect -a data/bed.files/ENCFF977LBD.bed -b data/bed.files/ENCFF844XRN.bed -u > analyses/peaks.analysis/stomach.H3K27ac.H3K4me1.txt
+```
 
 Intersection of H3K27ac AND H3K4me1 AND ATAC-seq peaks that lie outside gene coordinates for stomach:
-
-`bedtools intersect -a analyses/peaks.analysis/stomach.H3K27ac.H3K4me1.txt -b analyses/peaks.analysis/peaks.outside.gene.stomach.ATAC.txt -u > analyses/peaks.analysis/stomach.distal.regulatory.txt`
+```Bash
+bedtools intersect -a analyses/peaks.analysis/stomach.H3K27ac.H3K4me1.txt -b analyses/peaks.analysis/peaks.outside.gene.stomach.ATAC.txt -u > analyses/peaks.analysis/stomach.distal.regulatory.txt
+```
 
 Explore the files:
 ```Bash
@@ -257,8 +263,9 @@ head analyses/peaks.analysis/stomach.distal.regulatory.txt
 head analyses/peaks.analysis/sigmoid_colon.distal.regulatory.txt
 ```
 How many distal regulatory elements candidates have we obtained?
-
-`wc -l analyses/peaks.analysis/s*`
+```Bash
+wc -l analyses/peaks.analysis/s*
+```
 
 | Tissue  | Number of distal candidates |
 | :---:  | :---:  |
@@ -284,8 +291,9 @@ head analyses/start.position/stomach.regulatory.elements.starts.tsv
 ### TASK 4: Focus on protein-coding genes located on chromosome 1. From the BED file of gene body coordinates, prepare a tab-separated file called gene.starts.tsv which will store the name of the gene in the first column, and the start coordinate of the gene on the second column.
 
 We will copy the bed file of gene body coordinates from ATAC-seq folder:
-
-`cp /home/me/epigenomics_uvic/ATAC-seq/annotation/gencode.v24.protein.coding.gene.body.bed /home/me/epigenomics_uvic/regulatory_elements/annotation/`
+```Bash
+cp /home/me/epigenomics_uvic/ATAC-seq/annotation/gencode.v24.protein.coding.gene.body.bed /home/me/epigenomics_uvic/regulatory_elements/annotation/
+```
 
 And retrieve the wanted columns:
 
@@ -300,12 +308,14 @@ head analyses/start.position/analyses/start.position/gene.starts.tsv
 wget -P ../bin/ https://public-docs.crg.es/rguigo/Data/bborsari/UVIC/epigenomics_course/get.distance.py`
 ```
 Check that the script has been correctly downloaded:
-
-`python ../bin/get.distance.py -h`
+```Bash
+python ../bin/get.distance.py -h
+```
 
 Edit the python script so that for a given coordinate --start the script returns the closest gene, the start of the gene and the distance of the regulatory element.
-
-`nano ../bin/get.distance.py`
+```Bash
+nano ../bin/get.distance.py
+```
 
 Check that the script works fine:
 

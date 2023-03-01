@@ -153,7 +153,7 @@ mkdir regulatory_elements
 cd regulatory_elements/
 ```
 
-#### TASK 2: Retrieve from the metadata file H3K27ac and H3K4me1 peaks (bigBed narrow, pseudoreplicated peaks, assembly GRCh38) for stomach and sigmoid_colon
+### TASK 2: Retrieve from the metadata file H3K27ac and H3K4me1 peaks (bigBed narrow, pseudoreplicated peaks, assembly GRCh38) for stomach and sigmoid_colon
 
 First, we will create the folders to store the data:
 ```Bash
@@ -294,11 +294,11 @@ awk 'BEGIN{FS=OFS="\t"}{if ($6=="+"){start=$2} else {start=$3}; print $4, start}
 head analyses/start.position/analyses/start.position/gene.starts.tsv
 ```
 
-### TASK 5: 
-Download the python script inside the epigenomics_uvic/bin folder:
+### TASK 5: Download the python script inside the epigenomics_uvic/bin folder
 
-`wget -P ../bin/ https://public-docs.crg.es/rguigo/Data/bborsari/UVIC/epigenomics_course/get.distance.py`
-
+```Bash
+wget -P ../bin/ https://public-docs.crg.es/rguigo/Data/bborsari/UVIC/epigenomics_course/get.distance.py`
+```
 Check that the script has been correctly downloaded:
 
 `python ../bin/get.distance.py -h`
@@ -309,9 +309,11 @@ Edit the python script so that for a given coordinate --start the script returns
 
 Check that the script works fine:
 
-`python ../bin/get.distance.py --input analyses/start.position/gene.starts.tsv --start 980000`
+```Bash
+python ../bin/get.distance.py --input analyses/start.position/gene.starts.tsv --start 980000
+```
 
-### TASK 6: For each regulatory element contained in the file `regulatory.elements.starts.tsv`, retrieve the closest gene and the distance to the closest gene using the python script you created above. 
+### TASK 6: For each regulatory element contained in the file regulatory.elements.starts.tsv, retrieve the closest gene and the distance to the closest gene using the python script you created above. 
 
 ```Bash
 # Stomach
@@ -331,7 +333,7 @@ done > analyses/start.position/sigmoid_colon.regulatoryElements.genes.distances.
 head analyses/start.position/sigmoid_colon.regulatoryElements.genes.distances.tsv
 ````
 
-### TASK 7: Use R to compute the mean and the median of the distances stored in `regulatoryElements.genes.distances.tsv`.
+### TASK 7: Use R to compute the mean and the median of the distances stored in regulatoryElements.genes.distances.tsv.
 
 Move to start.postition folder:
 ```Bash

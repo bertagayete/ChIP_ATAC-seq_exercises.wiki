@@ -13,7 +13,7 @@ cd ATAC-seq
 mkdir analyses
 mkdir data/bigBed.files
 ```
-#### 1. Retrieve from a newly generated metadata file ATAC-seq peaks (bigBed narrow, pseudoreplicated peaks, assembly GRCh38) for stomach and sigmoid_colon for the same donor used in the previous sections. 
+### 1. Retrieve from a newly generated metadata file ATAC-seq peaks (bigBed narrow, pseudoreplicated peaks, assembly GRCh38) for stomach and sigmoid_colon for the same donor used in the previous sections. 
 
 We will visit the ENCODE portal and select the data collection from the EN-TEx experiments. We will navigate to the selected donor (ENCDO451RUA) and select all experiments derived from this donor (pressing to view all). 
 
@@ -67,7 +67,7 @@ for file_type in bigBed bigWig; do
 
 done
 ```
-#### 2. For each tissue, run an intersection analysis using BEDTools: report 1) the number of peaks that intersect promoter regions, 2) the number of peaks that fall outside gene coordinates (whole gene body, not just the promoter regions). 
+### 2. For each tissue, run an intersection analysis using BEDTools: report 1) the number of peaks that intersect promoter regions, 2) the number of peaks that fall outside gene coordinates (whole gene body, not just the promoter regions). 
 
 First, we will obtain a Gencode annotation file with gene body coordinates of protein-coding genes and another with the promoters coordinates(the genomic coordinates will be over where we will compute the intersection analysis to obtain the peaks). We will use files generated using assembly GRCh38 and Gencode annotation v24.
 
@@ -145,8 +145,8 @@ wc -l analyses/peaks.analysis/peaks.*
 | Sigmoid colon  | 37035 |
 | Stomach | 34537 |
 
-##  5.Distal regulatory activity
-#### TASK 1: Create a folder regulatory_elements inside epigenomics_uvic
+##  5. Distal regulatory activity
+### TASK 1: Create a folder regulatory_elements inside epigenomics_uvic
 ```Bash
 cd ..
 mkdir regulatory_elements
@@ -265,7 +265,7 @@ How many distal regulatory elements candidates have we obtained?
 | Sigmoid colon  | 7994 |
 | Stomach | 5329 |
 
-#### TASK 3: Retrive regulatory elements located on chr 1 and generate a file regulatory.elements.starts.tsv that contains the name of the regulatory region and the start (5') coordinate of the region.
+### TASK 3: Retrive regulatory elements located on chr 1 and generate a file regulatory.elements.starts.tsv that contains the name of the regulatory region and the start (5') coordinate of the region.
 
 ```Bash
 # Create a new folder
@@ -281,7 +281,7 @@ awk 'BEGIN{FS=OFS="\t"}$1=="chr1"{print $4,$2}' analyses/peaks.analysis/stomach.
 head analyses/start.position/stomach.regulatory.elements.starts.tsv 
 ```
 
-#### TASK 4: Focus on protein-coding genes located on chromosome 1. From the BED file of gene body coordinates, prepare a tab-separated file called gene.starts.tsv which will store the name of the gene in the first column, and the start coordinate of the gene on the second column.
+### TASK 4: Focus on protein-coding genes located on chromosome 1. From the BED file of gene body coordinates, prepare a tab-separated file called gene.starts.tsv which will store the name of the gene in the first column, and the start coordinate of the gene on the second column.
 
 We will copy the bed file of gene body coordinates from ATAC-seq folder:
 
@@ -294,7 +294,7 @@ awk 'BEGIN{FS=OFS="\t"}{if ($6=="+"){start=$2} else {start=$3}; print $4, start}
 head analyses/start.position/analyses/start.position/gene.starts.tsv
 ```
 
-#### TASK 5: 
+### TASK 5: 
 Download the python script inside the epigenomics_uvic/bin folder:
 
 `wget -P ../bin/ https://public-docs.crg.es/rguigo/Data/bborsari/UVIC/epigenomics_course/get.distance.py`
@@ -311,7 +311,7 @@ Check that the script works fine:
 
 `python ../bin/get.distance.py --input analyses/start.position/gene.starts.tsv --start 980000`
 
-#### TASK 6: For each regulatory element contained in the file `regulatory.elements.starts.tsv`, retrieve the closest gene and the distance to the closest gene using the python script you created above. 
+### TASK 6: For each regulatory element contained in the file `regulatory.elements.starts.tsv`, retrieve the closest gene and the distance to the closest gene using the python script you created above. 
 
 ```Bash
 # Stomach
@@ -331,7 +331,7 @@ done > analyses/start.position/sigmoid_colon.regulatoryElements.genes.distances.
 head analyses/start.position/sigmoid_colon.regulatoryElements.genes.distances.tsv
 ````
 
-#### TASK 7: Use R to compute the mean and the median of the distances stored in `regulatoryElements.genes.distances.tsv`.
+### TASK 7: Use R to compute the mean and the median of the distances stored in `regulatoryElements.genes.distances.tsv`.
 
 Move to start.postition folder:
 ```Bash

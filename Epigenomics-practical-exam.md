@@ -111,7 +111,7 @@ while read filename; do
   bigBedToBed data/bigBed.files/"$filename".bigBed data/bed.files/"$filename".bed; 
 done
 ```
-**Intersection analysis**:
+Intersection analysis:
 ```Bash
 # Create a folder to save the results
 mkdir analyses/peaks.analysis
@@ -242,6 +242,7 @@ cp /home/me/epigenomics_uvic/ATAC-seq/analyses/peaks.analysis/peaks.outside.gene
 ```
 **From the starting catalogue of open regions in each tissue, select those that overlap peaks of H3K27ac AND H3K4me1 in the corresponding tissue.**
 
+**Sigmoid colon**
 Intersection of H3K27ac AND H3K4me1 in sigmoid_colon:
 ```Bash
 bedtools intersect -a data/bed.files/ENCFF872UHN.bed -b data/bed.files/ENCFF724ZOF.bed -u > analyses/peaks.analysis/sigmoid_colon.H3K27ac.H3K4me1.txt
@@ -251,6 +252,7 @@ Intersection of H3K27ac AND H3K4me1 AND ATAC-seq peaks that lie outside gene coo
 bedtools intersect -a analyses/peaks.analysis/sigmoid_colon.H3K27ac.H3K4me1.txt -b analyses/peaks.analysis/peaks.outside.gene.sigmoid_colon.ATAC.txt -u > analyses/peaks.analysis/sigmoid_colon.distal.regulatory.txt
 ```
 
+**Stomach**
 Intersection of H3K27ac AND H3K4me1 in stomach:
 ```Bash
 bedtools intersect -a data/bed.files/ENCFF977LBD.bed -b data/bed.files/ENCFF844XRN.bed -u > analyses/peaks.analysis/stomach.H3K27ac.H3K4me1.txt
@@ -356,7 +358,7 @@ cd analyses/
 cd start.position/
 R  # open R in the terminal
 ```
-We will start with stomach:
+**Stomach**:
 ```R
 # Open the file
 d.stomach<-read.delim("/home/me/epigenomics_uvic/regulatory_elements/analyses/start.position/stomach.regulatoryElements.genes.distances.tsv", header = FALSE)
@@ -372,7 +374,7 @@ mean(d.stomach$dist)
 median(d.stomach$dist)
 # 5346
 ```
-For sigmoid colon:
+**Sigmoid colon:
 ```R
 # Open the file
 d.colon<-read.delim("/home/me/epigenomics_uvic/regulatory_elements/analyses/start.position/sigmoid_colon.regulatoryElements.genes.distances.tsv", header = FALSE)

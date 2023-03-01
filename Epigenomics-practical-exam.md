@@ -238,13 +238,14 @@ done
 We will use the obtained set of ATAC-seq peaks (in section 4) that lie outside gene coordinates in stomach and sigmoid_colon as starting point to build a catalogue of distal regulatory regions.
 
 ```Bash
-# Copy the bed files with the peaks of each from ATAC-seq folder.
+# Copy the bed files with the peaks of each tissue from ATAC-seq folder.
 cp /home/me/epigenomics_uvic/ATAC-seq/analyses/peaks.analysis/peaks.outside.gene.sigmoid_colon.ATAC.txt /home/me/epigenomics_uvic/regulatory_elements/analyses/peaks.analysis/
 cp /home/me/epigenomics_uvic/ATAC-seq/analyses/peaks.analysis/peaks.outside.gene.stomach.ATAC.txt /home/me/epigenomics_uvic/regulatory_elements/analyses/peaks.analysis/
 ```
 **From the starting catalogue of open regions in each tissue, select those that overlap peaks of H3K27ac AND H3K4me1 in the corresponding tissue.**
 
 **Sigmoid colon**
+
 Intersection of H3K27ac AND H3K4me1 in sigmoid_colon:
 ```Bash
 bedtools intersect -a data/bed.files/ENCFF872UHN.bed -b data/bed.files/ENCFF724ZOF.bed -u > analyses/peaks.analysis/sigmoid_colon.H3K27ac.H3K4me1.txt
@@ -255,6 +256,7 @@ bedtools intersect -a analyses/peaks.analysis/sigmoid_colon.H3K27ac.H3K4me1.txt 
 ```
 
 **Stomach**
+
 Intersection of H3K27ac AND H3K4me1 in stomach:
 ```Bash
 bedtools intersect -a data/bed.files/ENCFF977LBD.bed -b data/bed.files/ENCFF844XRN.bed -u > analyses/peaks.analysis/stomach.H3K27ac.H3K4me1.txt
@@ -376,7 +378,7 @@ mean(d.stomach$dist)
 median(d.stomach$dist)
 # 5346
 ```
-**Sigmoid colon:
+**Sigmoid colon**:
 ```R
 # Open the file
 d.colon<-read.delim("/home/me/epigenomics_uvic/regulatory_elements/analyses/start.position/sigmoid_colon.regulatoryElements.genes.distances.tsv", header = FALSE)

@@ -4,7 +4,9 @@ Welcome to the ChIP-seq and ATAC-seq exercises - wiki!
 
 We will start by running the following docker container:
 
-```sudo docker run -v $PWD:$PWD -w $PWD --rm -it dgarrimar/epigenomics_course```
+```Bash
+sudo docker run -v $PWD:$PWD -w $PWD --rm -it dgarrimar/epigenomics_course
+```
 
 And moving to the ATAC-seq folder. There we will create folders to store bigBed data files:
 
@@ -106,7 +108,8 @@ cd ..
 mkdir data/bed.files
 cut -f1 analyses/bigBed.peaks.ids.txt |\
 while read filename; do   
-  bigBedToBed data/bigBed.files/"$filename".bigBed data/bed.files/"$filename".bed; done
+  bigBedToBed data/bigBed.files/"$filename".bigBed data/bed.files/"$filename".bed; 
+done
 ```
 **Intersection analysis**:
 ```Bash

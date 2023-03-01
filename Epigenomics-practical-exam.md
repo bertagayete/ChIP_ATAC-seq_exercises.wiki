@@ -85,9 +85,11 @@ less annotation/gencode.v24.primary_assembly.annotation.gtf
 ```
 Retrive gene body coordinates of protein-coding genes, remove mitochondrial genes and move from a 1-based to a 0-based coordinate system:
 ```Bash
-awk '$3=="gene"' annotation/gencode.v24.primary_assembly.annotation.gtf |grep -F "protein_coding" |\
+awk '$3=="gene"' annotation/gencode.v24.primary_assembly.annotation.gtf |\
+grep -F "protein_coding" |\
 cut -d ";" -f1 |\
-awk 'BEGIN{OFS="\t"}{print $1, $4, $5, $10, 0, $7, $10}' |sed 's/\"//g' |\
+awk 'BEGIN{OFS="\t"}{print $1, $4, $5, $10, 0, $7, $10}' |\
+sed 's/\"//g' |\
 awk 'BEGIN{FS=OFS="\t"}$1!="chrM"{$2=($2-1); print $0}' > annotation/gencode.v24.protein.coding.gene.body.bed
 ```
 Obtain a list of promoters ([-2 kb, +2 Kb] from TSS) of protein coding genes and store this file inside the annotation folder:
@@ -102,10 +104,10 @@ ls
 head gencode.v24.protein.coding.non.redundant.TSS.bed
 head gencode.v24.protein.coding.gene.body.bed
 ```
-Convert bigBed files from ATAC-seq to bed files:
+Convert bigBed files from ATAC-seq to BED files:
 ```Bash
 cd ..
-mkdir data/bed.files
+mkdir data/bed.files # Create a new directory to store the data
 cut -f1 analyses/bigBed.peaks.ids.txt |\
 while read filename; do   
   bigBedToBed data/bigBed.files/"$filename".bigBed data/bed.files/"$filename".bed; 
